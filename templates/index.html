@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ice Cream Sales Predictor</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+        }
+
+        /* LEFT SIDE */
+        .left {
+            flex: 1;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px;
+        }
+
+        .left h1 {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .left p {
+            font-size: 18px;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        /* RIGHT SIDE */
+        .right {
+            flex: 1;
+            background: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            width: 350px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #667eea;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #5a67d8;
+            transform: scale(1.05);
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        .insight {
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .low { color: #e74c3c; }
+        .medium { color: #f39c12; }
+        .high { color: #27ae60; }
+
+    </style>
+</head>
+
+<body>
+
+<!-- LEFT SIDE -->
+<div class="left">
+    <h1>🍦 Ice Cream Intelligence</h1>
+    <p>
+        Predict daily ice cream sales based on temperature using Machine Learning.
+        <br><br>
+        Built using Linear Regression to help businesses estimate demand and optimize inventory.
+    </p>
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="right">
+    <div class="card">
+        <h2>Sales Predictor</h2>
+
+        <form action="/predict" method="post">
+            <input type="number" step="0.1" name="temp" placeholder="Enter Temperature (°C)" required>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result">
+                🌡 Temperature: {{ temp }} °C <br>
+                🍦 Sales: {{ prediction }} cones/day
+            </div>
+
+            <div class="insight 
+                {% if insight == 'Low Demand 📉' %}low
+                {% elif insight == 'Moderate Demand 📈' %}medium
+                {% else %}high
+                {% endif %}">
+                {{ insight }}
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
